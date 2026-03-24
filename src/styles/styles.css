@@ -1,0 +1,190 @@
+/* 🌌 GLOBAL */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #001f3f;
+  color: gold;
+}
+
+/* 🎮 GAME LAYOUT */
+.game-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 90vh;
+}
+
+/* 🎆 BACKGROUND */
+#tsparticles {
+  position: fixed !important;
+  z-index: -1;
+}
+
+/* 🟡 START SCREEN */
+.start-screen {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.start-screen input {
+  margin: 10px;
+  padding: 10px;
+}
+
+.start-screen button {
+  padding: 10px 20px;
+  background: gold;
+  border: none;
+  cursor: pointer;
+}
+
+/* 💰 PRICE LADDER */
+.ladder {
+  width: 20%;
+  padding: 20px;
+}
+
+.ladder-item {
+  padding: 10px;
+  border: 1px solid gold;
+  margin: 5px 0;
+  transition: all 0.3s ease;
+}
+
+/* Active Level Glow */
+@keyframes glow {
+  0% { box-shadow: 0 0 5px gold; }
+  50% { box-shadow: 0 0 20px gold; }
+  100% { box-shadow: 0 0 5px gold; }
+}
+
+.active {
+  background: gold;
+  color: #001f3f;
+  animation: glow 1s infinite;
+}
+
+/* Checkpoints */
+.checkpoint {
+  border: 2px dashed orange;
+}
+
+.checkpoint-hit {
+  background: linear-gradient(45deg, gold, orange);
+  color: black;
+  font-weight: bold;
+}
+
+/* ❓ QUIZ BOARD */
+.quiz-board {
+  width: 50%;
+  text-align: center;
+}
+
+.options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.option {
+  border: 2px solid gold;
+  padding: 15px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+/* Hover effect */
+.option:hover {
+  transform: scale(1.05);
+  background: gold;
+  color: #001f3f;
+}
+
+/* Correct Animation */
+.correct {
+  animation: correctFlash 0.5s 3;
+}
+
+@keyframes correctFlash {
+  0% { background: green; }
+  50% { background: white; }
+  100% { background: green; }
+}
+
+/* Wrong Animation */
+.wrong {
+  animation: shake 0.5s;
+}
+
+@keyframes shake {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-10px); }
+  50% { transform: translateX(10px); }
+  75% { transform: translateX(-10px); }
+  100% { transform: translateX(0); }
+}
+
+/* Buttons */
+button {
+  margin-top: 10px;
+  margin-left: 5px;
+  padding: 10px 15px;
+  border: none;
+  background: gold;
+  color: #001f3f;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+/* 🏆 WINNER SCREEN */
+.winner-screen {
+  height: 100vh;
+  background: radial-gradient(circle, gold, #001f3f);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.winner-card {
+  text-align: center;
+  background: gold;
+  color: black;
+  padding: 40px;
+  border-radius: 15px;
+  opacity: 0;
+  transform: scale(0.8);
+  transition: all 0.5s ease;
+}
+
+.winner-card.show {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.winner-card h1 {
+  font-size: 3rem;
+  animation: glow 1s infinite;
+}
+
+/* 🚶 WALK AWAY (if you reuse later) */
+.walkaway-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, #000, #001f3f);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.walk-card {
+  text-align: center;
+  color: gold;
+}
